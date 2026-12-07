@@ -1,13 +1,13 @@
 {
     "name": "spiral-sounds",
     "version": "1.0.0",
-    "description": "Online classic vinyl store",
+    "description": "Online vinyl store with search, genre filter and sorting",
     "main": "server.js",
     "type": "module",
     "scripts": {
         "start": "node server.js"
     },
-    "author": "Tom Chant",
+    "author": "Yuvitha Suresh",
     "license": "ISC",
     "dependencies": {
         "express": "^4.21.2",

@@ -18,6 +18,12 @@ async function getProducts(filters = {}) {
 
 function renderProducts(products) {
   const albumsContainer = document.getElementById('products-container')
+
+  if (products.length === 0) {
+    albumsContainer.innerHTML = '<p class="no-results">No records found. Try a different search or genre.</p>'
+    return
+  }
+
   const cards = products.map((album) => {
     return `
       <div class="product-card">
@@ -68,12 +74,18 @@ async function populateGenreSelect() {
 // ===== Filter Handling =====
 
 /**
- * Fetches and renders products based on the current search input.
+ * Reads the search box, genre dropdown and sort dropdown,
+ * then fetches and renders products matching all of them together.
  */
-async function applySearchFilter() {
+async function applyFilters() {
   const search = document.getElementById('search-input').value.trim()
+  const genre = document.getElementById('genre-select').value
+  const sort = document.getElementById('sort-select').value
+
   const filters = {}
   if (search) filters.search = search
+  if (genre) filters.genre = genre
+  if (sort) filters.sort = sort
 
   const products = await getProducts(filters)
   renderProducts(products)
@@ -81,23 +93,20 @@ async function applySearchFilter() {
 
 // ===== Event Listeners =====
 
-document.getElementById('search-input').addEventListener('input', (e) => {
-  e.preventDefault()
-  applySearchFilter()
+document.getElementById('search-input').addEventListener('input', () => {
+  applyFilters()
 })
 
-// prevent 'enter' from submitting
-document.getElementById('search-input').addEventListener('submit', (e) => {
-  e.preventDefault()
-})
-
+// stop 'enter' from reloading the page
 document.querySelector('form').addEventListener('submit', (e) => {
   e.preventDefault()
-  applySearchFilter() // your function to run the search
+  applyFilters()
 })
 
-document.getElementById('genre-select').addEventListener('change', async (e) => {
-  const genre = e.target.value
-  const products = await getProducts(genre ? { genre } : {})
-  renderProducts(products)
+document.getElementById('genre-select').addEventListener('change', () => {
+  applyFilters()
+})
+
+document.getElementById('sort-select').addEventListener('change', () => {
+  applyFilters()
 })

@@ -261,6 +261,16 @@ button:active {
 }
 
 /* -----------------------------------
+   Empty State
+----------------------------------- */
+.no-results {
+    grid-column: 1 / -1; /* span the full width of the product grid */
+    text-align: center;
+    padding: var(--space-lg);
+    color: var(--color-text);
+}
+
+/* -----------------------------------
    Media Queries
 ----------------------------------- */
 
